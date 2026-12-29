@@ -1,0 +1,275 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Scene from '../../components/Scene.astro';
+import Backdrop from '../../components/Backdrop.astro';
+import Portrait from '../../components/Portrait.astro';
+import Gear from '../../components/Gear.astro';
+import Drawing from '../../components/Drawing.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { fallbackLang, locales, t, ui, type Locale } from '../../i18n/ui';
+import { awards, certifications, moments, profile, skills, timeline } from '../../data/profile';
+import aboutBg from '../../assets/scene/about.webp';
+import board from '../../assets/scene/board.webp';
+import desk from '../../assets/scene/desk.webp';
+import contactBg from '../../assets/scene/contact.webp';
+import th1 from '../../assets/scene/th1.webp';
+import th2 from '../../assets/scene/th2.webp';
+import th3 from '../../assets/scene/th3.webp';
+import th4 from '../../assets/scene/th4.webp';
+
+export const getStaticPaths = () =>
+  locales.map((l) => ({ params: { lang: l === 'en' ? undefined : l }, props: { locale: l } }));
+
+const { locale } = Astro.props as { locale: Locale };
+const text = ui[locale];
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const themeImages = [th1, th2, th3, th4];
+const tilt = [-3, 2, -1.5, 2.5, -2, 1.5];
+const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+---
+
+<Base locale={locale} title={`Alvin Haristianto, ${text.tagline}`}>
+  <Scene slot="stage" alt={text.sceneAlt} />
+
+  <section id="home" class="hero">
+    <h1 lang="en">Alvin<br /><span>Haristianto</span></h1>
+    <p class="tagline" lang="en">{text.tagline}</p>
+    <p class="intro">{text.intro}</p>
+    <div class="buttons">
+      <a class="button" href="#gallery">{text.seeProjects}</a>
+      <a class="button quiet" href={profile.cv} download>{text.downloadCv}</a>
+    </div>
+  </section>
+
+  <section id="about" class="room">
+    <Backdrop src={aboutBg} position="60% 0" height="940px" />
+    <div class="section">
+      <div class="meet">
+        <div class="words">
+          <h2>{text.nav.about}</h2>
+          <p class="lead">{text.about1}</p>
+          <p class="muted">{text.about2}</p>
+        </div>
+        <Portrait alt={text.portraitAlt} />
+      </div>
+      <div class="themes">
+        {text.themes.map(([title, body], i) => (
+          <article>
+            <Image src={themeImages[i]} alt="" widths={[320, 640]} sizes="(max-width: 900px) 50vw, 270px" />
+            <div><h3 lang="en">{title}</h3><p class="muted">{body}</p></div>
+          </article>
+        ))}
+      </div>
+      <div class="skills">
+        <h3 class="big">{text.skills}</h3>
+        <div class="gears" aria-hidden="true" data-live>
+          <Gear teeth={36} x={0} y={2} w={40} />
+          <Gear teeth={24} x={37.4} y={30} w={27} reverse phase={7.5} />
+          <Gear teeth={30} x={61.6} y={3} w={33.4} phase={6} />
+          <Gear teeth={18} x={30} y={-6} w={18} reverse phase={4} />
+          <Gear teeth={18} x={84} y={58} w={16} reverse />
+        </div>
+        <div class="groups">
+          {skills.map((list, i) => (
+            <div><h3>{text.skillGroups[i]}</h3><p class="muted" lang="en">{list.join(', ')}</p></div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline" class="room">
+    <Backdrop src={board} position="60% 50%" height="760px" />
+    <div class="section late">
+      <div class="words narrow">
+        <h2>{text.nav.timeline}</h2>
+        <p class="lead">{text.timelineIntro}</p>
+      </div>
+      <ol class="stops">
+        {timeline.map((stop) => (
+          <li>
+            <div class="thumb">
+              {stop.photo
+                ? <Image src={stop.photo} alt={t(stop.alt!, locale)} widths={[320, 640]} sizes="(max-width: 900px) 90vw, 210px" style={`object-position:${stop.position}`} />
+                : <Drawing name={stop.drawing!} ratio="16 / 10" />}
+            </div>
+            <span class="dot" aria-hidden="true"></span>
+            <h3 lang={fallbackLang(stop.title, locale)}>{t(stop.title, locale)}</h3>
+            <p class="gold">{t(stop.meta, locale)}</p>
+            <p class="muted">{t(stop.text, locale)}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="lists">
+        <div>
+          <h3>{text.awards}</h3>
+          <ul>{awards.map((a) => <li lang={fallbackLang(a, locale)}>{t(a, locale)}</li>)}</ul>
+        </div>
+        <div>
+          <h3>{text.certifications}</h3>
+          <ul lang="en">{certifications.map((c) => <li>{c}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="room">
+    <Backdrop src={desk} tone="even" />
+    <div class="section late">
+      <div class="top">
+        <h2>{text.nav.gallery}</h2>
+        <div class="filters" role="group" aria-label={text.filterLabel}>
+          <button type="button" data-filter="all" aria-pressed="true">{text.all}</button>
+          <button type="button" data-filter="projects" aria-pressed="false">{text.projects}</button>
+          <button type="button" data-filter="moments" aria-pressed="false">{text.moments}</button>
+        </div>
+      </div>
+      <div class="projects" data-group="projects">
+        {projects.map((p) => <ProjectCard project={p} locale={locale} />)}
+      </div>
+      <div class="moments" data-group="moments">
+        {moments.map((m, i) => (
+          <figure class="polaroid" style={`transform:rotate(${tilt[i % tilt.length]}deg)`}>
+            <Image src={m.photo} alt={t(m.alt, locale)} widths={[360, 720]} sizes="(max-width: 900px) 90vw, 360px" />
+            <figcaption>{t(m.caption, locale)}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="room">
+    <Backdrop src={contactBg} position="40% 100%" tone="light" />
+    <div class="section contact">
+      <div class="words">
+        <h2>{text.nav.contact}</h2>
+        <p class="lead">{text.contactIntro}</p>
+        <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <div class="buttons">
+          <a class="button" href={profile.cv} download>{text.downloadCv}</a>
+          <a class="button quiet" href={profile.linkedin}>LinkedIn</a>
+          <a class="button quiet" href={profile.github}>GitHub</a>
+        </div>
+      </div>
+      <form
+        data-contact
+        data-to={profile.email}
+        data-key={formKey}
+        data-subject={text.form.subject}
+        data-sending={text.form.sending}
+        data-sent={text.form.sent}
+        data-opened={text.form.opened}
+        data-failed={text.form.failed}
+      >
+        <label for="name">{text.form.name}</label>
+        <input id="name" name="name" type="text" autocomplete="name" required />
+        <label for="email">{text.form.email}</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+        <label for="message">{text.form.message}</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+        <input class="trap" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" />
+        <button class="button" type="submit">{text.form.send}</button>
+        <p role="status"></p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { min-height: max(900px, min(100svh, 1100px)); max-width: 620px; padding: 150px 0 60px 72px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+  h1 { font-size: clamp(54px, 6.4vw, 96px); line-height: 0.98; letter-spacing: -0.03em; text-shadow: 0 2px 24px rgb(20 17 15 / 0.7); }
+  h1 span { color: var(--gold); }
+  .tagline { font-family: var(--display); font-style: italic; font-size: 33px; line-height: 1.25; padding-bottom: 22px; border-bottom: 1px solid rgb(221 187 126 / 0.7); width: min(460px, 100%); }
+  .intro { font-size: 20px; line-height: 1.55; max-width: 25em; }
+  .room { position: relative; }
+  .late { padding-top: 150px; }
+  .words { flex: 1 1 420px; max-width: 620px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .narrow { flex: none; max-width: 520px; }
+  .lead { font-size: 22px; line-height: 1.5; }
+  .meet { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px; }
+  .themes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  article { background: rgb(24 19 16 / 0.86); border: 1px solid var(--walnut); border-radius: 10px; overflow: hidden; }
+  article img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+  article div { padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 8px; }
+  article p { line-height: 1.5; }
+  .skills { padding-top: 48px; display: flex; flex-direction: column; gap: 28px; }
+  .big { font-size: clamp(34px, 3.4vw, 44px); }
+  .gears { position: relative; width: 100%; max-width: 1100px; aspect-ratio: 1000 / 440; }
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 28px 48px; }
+  .groups div { display: flex; flex-direction: column; gap: 8px; }
+
+  .stops { position: relative; list-style: none; margin: 60px 0 40px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; }
+  .stops li { position: relative; display: grid; grid-template-rows: auto auto auto auto 1fr; justify-items: start; }
+  .thumb { width: 100%; border: 1px solid var(--gold); border-radius: 12px; overflow: hidden; box-shadow: 0 16px 24px -10px rgb(0 0 0 / 0.8); }
+  .thumb :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+  .dot { position: relative; justify-self: center; width: 20px; height: 20px; margin: 18px 0; border: 3px solid var(--gold); border-radius: 50%; background: var(--charcoal); box-shadow: 0 0 16px rgb(221 187 126 / 0.7); }
+  .stops .gold { padding-top: 6px; }
+  .stops .muted { padding-top: 8px; line-height: 1.5; }
+  .lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 40px 72px; }
+  .lists h3 { font-size: 32px; }
+  .lists ul { list-style: none; margin: 10px 0 0; padding: 0; }
+  .lists li { padding: 11px 0; border-bottom: 1px solid #3a2f25; line-height: 1.45; }
+
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .top h2 { text-shadow: 0 2px 18px var(--charcoal); }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; }
+  .filters button { min-height: 48px; padding: 0 24px; border: 1px solid var(--gold); border-radius: 24px; background: rgb(20 17 15 / 0.8); color: var(--ivory); font: inherit; font-weight: 600; cursor: pointer; }
+  .filters button:hover { color: var(--gold); }
+  .filters button[aria-pressed='true'] { background: var(--gold); color: var(--ink); }
+  .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 28px; }
+  .moments { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 44px 40px; padding: 24px 12px; }
+  [hidden] { display: none; }
+
+  .contact { min-height: 880px; padding: 150px 72px 300px; flex-flow: row wrap; align-items: flex-start; gap: 48px 96px; }
+  .mail { font-family: var(--display); font-size: clamp(25px, 2.4vw, 32px); color: var(--gold); text-underline-offset: 6px; text-decoration-thickness: 1px; padding: 6px 0; }
+  .mail:hover { color: var(--ivory); }
+  form { flex: 1 1 360px; max-width: 480px; display: flex; flex-direction: column; }
+  label { padding: 16px 0 6px; font-weight: 600; }
+  label:first-child { padding-top: 0; }
+  input:not(.trap), textarea { width: 100%; min-height: 52px; padding: 13px 16px; background: rgb(20 16 14 / 0.86); color: var(--ivory); border: 1px solid #a88a5c; border-radius: 10px; font: inherit; }
+  textarea { resize: vertical; }
+  .trap { position: absolute; left: -9999px; }
+  form .button { margin-top: 20px; }
+  form .button:disabled { opacity: 0.6; cursor: wait; }
+  form p { min-height: 1.6em; padding: 12px 0 0; }
+  form p:not(:empty) { margin-top: 12px; padding: 12px 16px; background: rgb(20 16 14 / 0.86); border-radius: 10px; }
+
+  @media (min-width: 901px) {
+    /* One thread through every stop, cut off at the edges of the row. */
+    .stops { overflow-x: clip; }
+    .dot::before, .dot::after { content: ''; position: absolute; top: 6px; width: 100vw; height: 2px; background: var(--gold); opacity: 0.8; }
+    .dot::before { right: 100%; }
+    .dot::after { left: 100%; }
+    .stops li:last-child .dot::after, .stops li:first-child .dot::before { width: 50vw; }
+  }
+  @media (max-width: 1240px) {
+    .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 901px) and (max-width: 1160px) {
+    .stops { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; }
+  }
+  @media (max-width: 900px) {
+    .hero { min-height: 0; max-width: none; padding: 396px 20px 40px; gap: 14px; }
+    h1 { font-size: 60px; }
+    .tagline { font-size: 26px; padding-bottom: 0; border: 0; }
+    .intro { font-size: 18px; }
+    .lead { font-size: 20px; }
+    .late { padding-top: 64px; }
+    .meet { gap: 12px; }
+    .words { flex-basis: 280px; }
+    .themes { gap: 12px; }
+    article div { padding: 12px 14px 18px; }
+    article h3 { font-size: 21px; }
+    .skills { padding-top: 20px; }
+    .stops { display: block; margin: 0; }
+    .stops li { display: block; padding: 0 0 34px 30px; margin-left: 8px; border-left: 2px solid var(--gold); }
+    .thumb { margin-bottom: 12px; border-color: var(--walnut); }
+    .thumb :global(img), .thumb :global(svg) { aspect-ratio: 16 / 7 !important; }
+    .dot { position: absolute; left: -11px; top: 0; margin: 0; }
+    .projects { gap: 22px; }
+    .moments { gap: 34px; padding: 12px 10px; }
+    .contact { min-height: 0; padding: 64px 20px 240px; gap: 32px; }
+  }
+</style>

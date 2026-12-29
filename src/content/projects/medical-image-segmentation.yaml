@@ -1,0 +1,17 @@
+title:
+  en: "Medical image segmentation"
+  id: "Segmentasi citra medis"
+  zh: "医学图像分割"
+  ja: "医用画像セグメンテーション"
+order: 6
+drawing: regions
+summary:
+  en: "A desktop app that compares two versions of Seed Region Growing, baseline and adaptive, on medical images."
+  id: "Aplikasi desktop yang membandingkan dua versi Seed Region Growing, baseline dan adaptif, pada citra medis."
+  zh: "一款桌面应用，在医学图像上比较基础版与自适应版两种种子区域生长算法。"
+  ja: "医用画像に対するSeed Region Growingの基本版と適応版を比較するデスクトップアプリ。"
+method:
+  en: "Seed Region Growing starts from a chosen point and adds neighboring pixels that look similar. The app compares the baseline with an adaptive version."
+  id: "Seed Region Growing dimulai dari satu titik lalu menambahkan piksel tetangga yang mirip. Aplikasi ini membandingkan versi baseline dan adaptif."
+  zh: "种子区域生长从选定的点出发，逐步加入相似的相邻像素。应用对基础版与自适应版进行比较。"
+  ja: "Seed Region Growingは、選んだ点から似た隣接ピクセルを加えて領域を広げる手法です。このアプリは基本版と適応版を比較します。"

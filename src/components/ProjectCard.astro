@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Drawing from './Drawing.astro';
+import { fallbackLang, path, t, type Locale } from '../i18n/ui';
+
+interface Props { project: CollectionEntry<'projects'>; locale: Locale }
+const { project, locale } = Astro.props;
+const { data } = project;
+---
+
+<a class="card" href={path(locale, `projects/${project.id}/`)}>
+  {data.cover
+    ? <Image src={data.cover} alt={data.coverAlt ? t(data.coverAlt, locale) : ''} widths={[400, 800]} sizes="(max-width: 900px) 100vw, 380px" class="cover" />
+    : <Drawing name={data.drawing ?? 'flow'} />}
+  <div class="body">
+    <h3 lang={fallbackLang(data.title, locale)}>{t(data.title, locale)}</h3>
+    <p class="muted" lang={fallbackLang(data.summary, locale)}>{t(data.summary, locale)}</p>
+    {data.outcome && <p class="gold">{t(data.outcome, locale)}</p>}
+  </div>
+</a>
+
+<style>
+  .card { display: flex; flex-direction: column; overflow: hidden; background: rgb(28 22 18 / 0.95); border: 1px solid var(--walnut); border-radius: 10px; color: var(--ivory); text-decoration: none; box-shadow: 0 22px 30px -16px rgb(0 0 0 / 0.9); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.2s; }
+  .card:hover { transform: translateY(-6px); border-color: var(--gold); color: var(--ivory); }
+  .cover { display: block; width: 100%; height: auto; aspect-ratio: 560 / 230; object-fit: cover; object-position: 50% 45%; }
+  .body { padding: 20px 22px 26px; display: flex; flex-direction: column; gap: 10px; }
+  h3 { font-size: 28px; }
+</style>

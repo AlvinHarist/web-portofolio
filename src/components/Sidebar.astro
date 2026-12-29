@@ -1,0 +1,85 @@
+---
+import Mark from './Mark.astro';
+import Icon from './Icon.astro';
+import { locales, localeMeta, path, ui, type Locale } from '../i18n/ui';
+import { profile } from '../data/profile';
+
+interface Props { locale: Locale; page?: string; current?: string }
+const { locale, page = '', current = 'home' } = Astro.props;
+const text = ui[locale];
+const sections = ['home', 'about', 'timeline', 'gallery', 'contact'] as const;
+const home = path(locale);
+const onHome = page === '';
+---
+
+<header class="side">
+  <div class="inner">
+    <a class="brand" href={onHome ? '#home' : home}><Mark /><span>Alvin<br />Haristianto</span></a>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-open={text.menu} data-close={text.close}>
+      <span>{text.menu}</span><Icon name="menu" size={24} />
+    </button>
+    <div class="menu" id="site-menu">
+      <nav aria-label={text.mainNav}>
+        {sections.map((s) => (
+          <a href={`${onHome ? '' : home}#${s}`} data-section={s} aria-current={s === current ? 'true' : undefined}>
+            <Icon name={s} />{text.nav[s]}
+          </a>
+        ))}
+      </nav>
+      <nav class="langs" aria-label={text.language}>
+        {locales.map((l) => (
+          <a href={path(l, page)} hreflang={localeMeta[l].html} lang={localeMeta[l].html} title={localeMeta[l].name} aria-current={l === locale ? 'page' : undefined} data-lang>
+            {localeMeta[l].label}
+          </a>
+        ))}
+      </nav>
+      <div class="social">
+        <a href={profile.github}>GitHub</a>
+        <a href={profile.linkedin}>LinkedIn</a>
+      </div>
+      <p class="quote">{text.quote}</p>
+    </div>
+  </div>
+</header>
+
+<style>
+  .side { position: relative; z-index: 5; flex: none; width: 212px; background: rgb(18 14 12 / 0.88); border-right: 1px solid var(--walnut); }
+  .inner { position: sticky; top: 0; max-height: 100svh; overflow-y: auto; scrollbar-width: none; padding: 28px 0; display: flex; flex-direction: column; gap: 26px; }
+  .brand { padding: 0 26px; display: flex; flex-direction: column; gap: 10px; font-family: var(--display); font-size: 24px; line-height: 1.1; color: var(--ivory); text-decoration: none; }
+  .brand :global(.mark) { width: 58px; height: 58px; color: var(--gold); }
+  .toggle { display: none; }
+  .menu, nav:not(.langs) { display: flex; flex-direction: column; }
+  .menu { gap: 26px; }
+  nav:not(.langs) { gap: 4px; }
+  nav:not(.langs) a { display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 0 14px 0 26px; font-size: 17px; line-height: 1.3; color: var(--dust); text-decoration: none; transition: color 0.2s, background-color 0.2s; }
+  nav:not(.langs) a :global(svg) { flex: none; }
+  nav:not(.langs) a:hover { color: var(--ivory); background: rgb(221 187 126 / 0.1); }
+  nav:not(.langs) a[aria-current] { color: var(--ivory); background: linear-gradient(90deg, rgb(221 187 126 / 0.34), rgb(221 187 126 / 0)); box-shadow: inset 3px 0 0 var(--gold); }
+  .langs { display: grid; grid-template-columns: repeat(2, 64px); gap: 2px; padding: 0 20px; }
+  .langs a { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 6px; font-size: 16px; color: var(--dust); text-decoration: none; border-bottom: 2px solid transparent; }
+  .langs a:hover { color: var(--gold); }
+  .langs a[aria-current] { color: var(--gold); font-weight: 600; border-color: var(--gold); }
+  .social { display: flex; flex-direction: column; padding: 0 20px; }
+  .social a { padding: 10px 6px; font-size: 17px; line-height: 1.4; color: var(--dust); text-decoration: none; }
+  .social a:hover { color: var(--gold); }
+  .quote { margin: 0; padding: 0 26px; font-family: var(--display); font-style: italic; font-size: 19px; line-height: 1.45; color: var(--dust); }
+  :global(:lang(zh)) .quote, :global(:lang(ja)) .quote { font-style: normal; font-size: 17px; }
+
+  @media (max-width: 900px) {
+    .side { position: sticky; top: 0; width: auto; border: 0; background: transparent; transition: background-color 0.3s; }
+    :global(.scrolled) .side, :global(.menu-open) .side { background: rgb(18 14 12 / 0.96); }
+    .inner { position: static; max-height: none; overflow: visible; padding: 8px 10px 8px 18px; flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 0; }
+    .brand { flex-direction: row; align-items: center; padding: 0; font-size: 20px; line-height: 1.05; }
+    .brand :global(.mark) { width: 44px; height: 44px; }
+    .toggle { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; background: none; border: 0; color: var(--ivory); font: inherit; font-weight: 600; cursor: pointer; }
+    .menu { display: none; width: 100%; height: calc(100svh - 64px); overflow-y: auto; padding: 12px 8px 32px 0; box-sizing: border-box; }
+    :global(.menu-open) .menu { display: flex; }
+    nav:not(.langs) a { min-height: 60px; padding: 0; gap: 18px; font-family: var(--display); font-size: 30px; color: var(--ivory); border-bottom: 1px solid var(--walnut); }
+    nav:not(.langs) a[aria-current] { background: none; box-shadow: none; color: var(--gold); }
+    .langs, .social, .quote { padding-inline: 0; }
+    .langs { display: flex; gap: 8px; }
+    .langs a { flex: 1; border: 1px solid var(--gold); border-radius: 22px; }
+    .langs a[aria-current] { background: var(--gold); color: var(--ink); }
+    .social { flex-direction: row; gap: 20px; }
+  }
+</style>

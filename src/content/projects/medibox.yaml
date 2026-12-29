@@ -1,0 +1,36 @@
+title: { en: "MediBox" }
+order: 2
+drawing: pillbox
+summary:
+  en: "A smart IoT pillbox for elderly care. I built its lightweight neural network and deployed it to the monitoring dashboard."
+  id: "Kotak obat pintar berbasis IoT untuk perawatan lansia. Saya membangun neural network ringannya dan memasangnya di dashboard pemantauan."
+  zh: "一款面向老年护理的智能物联网药盒。我开发了轻量级神经网络，并将其部署到监测仪表板。"
+  ja: "高齢者ケアのためのスマートIoT薬箱。軽量なニューラルネットワークを開発し、見守り用ダッシュボードに組み込みました。"
+outcome:
+  en: "Top 30 finalist, Ericsson Hackathon 2025"
+  id: "Top 30 finalis, Ericsson Hackathon 2025"
+  zh: "Ericsson Hackathon 2025 前 30 强"
+  ja: "Ericsson Hackathon 2025 トップ30ファイナリスト"
+role: { en: "AI Engineer" }
+when: { en: "2025" }
+where: { en: "Ericsson Hackathon, Jakarta" }
+problem:
+  en: "MediBox is a smart pillbox meant to give elderly people better care."
+  id: "MediBox adalah kotak obat pintar yang dibuat agar lansia mendapat perawatan lebih baik."
+  zh: "MediBox 是一款智能药盒，旨在为老年人提供更好的照护。"
+  ja: "MediBoxは、高齢者により良いケアを届けるためのスマート薬箱です。"
+part:
+  en: "I developed a lightweight neural network model for the pillbox."
+  id: "Saya mengembangkan model neural network ringan untuk kotak obat ini."
+  zh: "我为药盒开发了一个轻量级神经网络模型。"
+  ja: "薬箱のための軽量なニューラルネットワークモデルを開発しました。"
+method:
+  en: "The model runs behind the MediBox monitoring dashboard, where I deployed it."
+  id: "Model ini berjalan di balik dashboard pemantauan MediBox, tempat saya memasangnya."
+  zh: "我将该模型部署到 MediBox 的监测仪表板中运行。"
+  ja: "モデルはMediBoxの見守り用ダッシュボードに組み込み、動作させています。"
+result:
+  en: "The project reached the Top 30 of the Ericsson Hackathon 2025."
+  id: "Proyek ini masuk Top 30 finalis Ericsson Hackathon 2025."
+  zh: "该项目入围 Ericsson Hackathon 2025 前 30 强。"
+  ja: "Ericsson Hackathon 2025でトップ30に選ばれました。"

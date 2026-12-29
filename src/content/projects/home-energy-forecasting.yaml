@@ -1,0 +1,43 @@
+title:
+  en: "Home energy forecasting"
+  id: "Prediksi listrik rumah"
+  zh: "家庭用电预测"
+  ja: "家庭の電力需要予測"
+order: 4
+drawing: waves
+summary:
+  en: "First-author paper on short-term residential load forecasting. It pairs Variational Mode Decomposition with a Long Short-Term Memory network."
+  id: "Paper sebagai penulis pertama tentang prediksi beban listrik rumah jangka pendek, menggabungkan Variational Mode Decomposition dan Long Short-Term Memory."
+  zh: "以第一作者发表的短期居民用电负荷预测论文，将变分模态分解与长短期记忆网络相结合。"
+  ja: "家庭の短期電力負荷予測に関する筆頭著者論文。変分モード分解と長短期記憶ネットワークを組み合わせています。"
+outcome:
+  en: "Presented at ICDXA 2025"
+  id: "Dipresentasikan di ICDXA 2025"
+  zh: "在 ICDXA 2025 上发表"
+  ja: "ICDXA 2025で発表"
+role:
+  en: "First author and presenter"
+  id: "Penulis pertama dan presenter"
+  zh: "第一作者及报告人"
+  ja: "筆頭著者・発表者"
+when: { en: "2025" }
+where: { en: "4th International Conference on Digital Transformation and Applications (ICDXA), Semarang" }
+tools: ["Variational Mode Decomposition", "Long Short-Term Memory"]
+problem:
+  en: "The paper forecasts how much electricity homes will use in the short term, at several horizons."
+  id: "Paper ini memprediksi pemakaian listrik rumah dalam jangka pendek, pada beberapa rentang waktu."
+  zh: "论文在多个时间跨度上预测家庭的短期用电量。"
+  ja: "家庭の短期的な電力使用量を、複数の予測期間で予測する論文です。"
+method:
+  en: "Variational Mode Decomposition splits the load signal into simpler parts, and a Long Short-Term Memory network learns to forecast from them."
+  id: "Variational Mode Decomposition memecah sinyal beban menjadi bagian yang lebih sederhana, lalu jaringan Long Short-Term Memory belajar memprediksi dari sana."
+  zh: "变分模态分解将负荷信号拆分为更简单的分量，再由长短期记忆网络学习预测。"
+  ja: "変分モード分解で負荷の信号を単純な成分に分け、長短期記憶ネットワークがそこから予測を学習します。"
+result:
+  en: "Published in the ICDXA 2025 proceedings, pages 68 to 72."
+  id: "Terbit di prosiding ICDXA 2025, halaman 68 sampai 72."
+  zh: "收录于 ICDXA 2025 会议论文集，第 68 至 72 页。"
+  ja: "ICDXA 2025の予稿集68〜72ページに掲載されました。"
+links:
+  - label: { en: "Read the paper", id: "Baca paper", zh: "阅读论文", ja: "論文を読む" }
+    url: "https://doi.org/10.1109/ICDXA69105.2025.11329792"

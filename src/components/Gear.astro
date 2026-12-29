@@ -1,0 +1,23 @@
+---
+import c18 from '../assets/scene/c18.webp';
+import c24 from '../assets/scene/c24.webp';
+import c30 from '../assets/scene/c30.webp';
+import c36 from '../assets/scene/c36.webp';
+
+const images = { 18: c18, 24: c24, 30: c30, 36: c36 };
+interface Props { teeth: keyof typeof images; x: number; y: number; w: number; reverse?: boolean; phase?: number }
+const { teeth, x, y, w, reverse = false, phase = 0 } = Astro.props;
+const dir = reverse ? '-' : '';
+---
+
+<div
+  class="gear"
+  style={`left:${x}%;top:${y}%;width:${w}%;rotate:${phase}deg;--turn:${dir}360deg;--step:${dir}${(360 / teeth).toFixed(3)}deg;animation-duration:${teeth}s;animation-timing-function:steps(${teeth},end)`}
+>
+  <img src={images[teeth].src} width={images[teeth].width} height={images[teeth].height} alt="" loading="lazy" />
+</div>
+
+<style>
+  .gear { position: absolute; aspect-ratio: 1; animation: turn linear infinite; }
+  img { display: block; width: 100%; height: auto; animation: tick 1s infinite; filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.6)); }
+</style>

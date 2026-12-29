@@ -1,0 +1,35 @@
+title: { en: "desajragung.com" }
+order: 5
+drawing: website
+summary:
+  en: "A profile website that promotes Jragung, a village in Demak, Central Java. Built with WordPress alongside local government."
+  id: "Website profil untuk mempromosikan Desa Jragung di Demak, Jawa Tengah. Dibangun dengan WordPress bersama pemerintah setempat."
+  zh: "一个推广中爪哇省淡目县 Jragung 村的介绍网站，使用 WordPress 与当地政府合作建成。"
+  ja: "中部ジャワ州ドゥマックにあるジュラグン村を紹介するWebサイト。地元行政と協力し、WordPressで制作しました。"
+outcome:
+  en: "Built during the 2026 community service program"
+  id: "Dibuat saat Kuliah Kerja Nyata 2026"
+  zh: "2026 年社区服务项目成果"
+  ja: "2026年の地域貢献プログラムで制作"
+role: { en: "WordPress Web Developer" }
+when: { en: "2026" }
+where: { en: "Demak, Central Java", id: "Demak, Jawa Tengah", zh: "中爪哇省淡目县", ja: "中部ジャワ州ドゥマック" }
+team:
+  en: "Local government and team members from various backgrounds"
+  id: "Pemerintah setempat dan anggota tim dari berbagai latar belakang"
+  zh: "当地政府及不同背景的团队成员"
+  ja: "地元行政と、さまざまな分野のチームメンバー"
+tools: ["WordPress"]
+problem:
+  en: "Jragung, one of the villages in Demak, needed a profile website to promote itself."
+  id: "Desa Jragung di Demak membutuhkan website profil untuk mempromosikan desanya."
+  zh: "淡目县的 Jragung 村需要一个用于推广的介绍网站。"
+  ja: "ドゥマックのジュラグン村には、村を紹介するWebサイトが必要でした。"
+part:
+  en: "I developed and deployed the site, and managed the issues that came up during development."
+  id: "Saya mengembangkan dan menayangkan website ini, serta menangani masalah yang muncul selama pengerjaan."
+  zh: "我负责网站的开发与上线，并处理开发过程中出现的问题。"
+  ja: "サイトの開発と公開を担当し、開発中に起きた問題にも対応しました。"
+links:
+  - label: { en: "Visit the website", id: "Kunjungi website", zh: "访问网站", ja: "サイトを見る" }
+    url: "https://desajragung.com"

@@ -1,0 +1,42 @@
+title: { en: "SpecFlow" }
+order: 1
+drawing: flow
+summary:
+  en: "A web app that closes the gap between high-level project management and low-level engineering work. I integrated Gemini and Ollama models within a 24-hour hackathon."
+  id: "Aplikasi web yang menjembatani manajemen proyek tingkat tinggi dan pekerjaan teknis. Saya mengintegrasikan model Gemini dan Ollama dalam hackathon 24 jam."
+  zh: "一款网页应用，连接高层项目管理与底层工程执行。我在 24 小时黑客松中集成了 Gemini 和 Ollama 模型。"
+  ja: "上流のプロジェクト管理と現場の開発作業をつなぐWebアプリ。24時間のハッカソンでGeminiとOllamaのモデルを組み込みました。"
+outcome:
+  en: "3rd place, Refactory Hackathon x Telkom University 2026"
+  id: "Juara 3, Refactory Hackathon x Telkom University 2026"
+  zh: "Refactory Hackathon x Telkom University 2026 第三名"
+  ja: "Refactory Hackathon x Telkom University 2026 3位"
+role: { en: "AI Engineer" }
+when: { en: "2026" }
+where: { en: "Refactory Hackathon x Telkom University, Bandung" }
+team:
+  en: "Project manager, business analyst, software engineer"
+  id: "Manajer proyek, analis bisnis, software engineer"
+  zh: "项目经理、业务分析师、软件工程师"
+  ja: "プロジェクトマネージャー、ビジネスアナリスト、ソフトウェアエンジニア"
+tools: ["Gemini", "Ollama"]
+problem:
+  en: "Project managers plan at a high level, while engineers need precise, low-level work. Details get lost between the two."
+  id: "Manajer proyek merencanakan di tingkat tinggi, sedangkan engineer butuh pekerjaan teknis yang rinci. Banyak detail hilang di antaranya."
+  zh: "项目经理在高层规划，工程师则需要具体而精确的任务，细节往往在两者之间丢失。"
+  ja: "プロジェクトマネージャーは大きな視点で計画し、エンジニアは細かく正確な作業を必要とします。その間で多くの情報が失われます。"
+part:
+  en: "I worked as the AI engineer in a team with a project manager, a business analyst, and a software engineer."
+  id: "Saya bekerja sebagai AI engineer dalam tim bersama manajer proyek, analis bisnis, dan software engineer."
+  zh: "我担任 AI 工程师，与项目经理、业务分析师和软件工程师合作。"
+  ja: "AIエンジニアとして、プロジェクトマネージャー、ビジネスアナリスト、ソフトウェアエンジニアとチームで開発しました。"
+method:
+  en: "I integrated AI models through Gemini and Ollama into a production-ready web app within 24 hours, and solved a computation issue along the way."
+  id: "Saya mengintegrasikan model AI lewat Gemini dan Ollama ke aplikasi web siap pakai dalam 24 jam, dan menyelesaikan satu masalah komputasi di tengah jalan."
+  zh: "我在 24 小时内通过 Gemini 和 Ollama 将 AI 模型集成到可投入使用的网页应用中，并解决了过程中的一个计算问题。"
+  ja: "GeminiとOllamaを使い、24時間で本番に耐えるWebアプリにAIモデルを組み込みました。途中で起きた計算上の問題も解決しました。"
+result:
+  en: "The team took 3rd place at the Refactory Hackathon x Telkom University."
+  id: "Tim kami meraih juara 3 di Refactory Hackathon x Telkom University."
+  zh: "团队获得 Refactory Hackathon x Telkom University 第三名。"
+  ja: "チームはRefactory Hackathon x Telkom Universityで3位を獲得しました。"

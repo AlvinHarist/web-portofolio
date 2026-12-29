@@ -1,0 +1,26 @@
+{
+  "name": "olive-loop-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/newsreader": "^6.0.2",
+    "@fontsource/barlow": "^6.0.1",
+    "@fontsource/noto-sans-jp": "^6.0.1",
+    "@fontsource/noto-sans-sc": "^6.0.1",
+    "@fontsource/noto-serif-sc": "^6.0.1",
+    "@fontsource/shippori-mincho-b1": "^6.0.1",
+    "astro": "^7.5.4",
+    "typescript": "^6.0.3"
+  }
+}

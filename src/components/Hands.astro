@@ -1,0 +1,18 @@
+---
+import hour from '../assets/scene/hh.webp';
+import minute from '../assets/scene/hm.webp';
+import second from '../assets/scene/hs.webp';
+---
+
+<div class="hand hour"><img src={hour.src} alt="" /></div>
+<div class="hand minute"><img src={minute.src} alt="" /></div>
+<div class="hand second"><div class="hand tick" style="--step: 6deg"><img src={second.src} alt="" /></div></div>
+
+<style>
+  .hand, img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  img { filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.6)); }
+  .hour { transform: rotate(52.5deg); animation: hour 20s 2.2s infinite; }
+  .minute { transform: rotate(270deg); animation: minute 20s 2.2s infinite; }
+  .second { animation: second 20s 2.2s infinite; }
+  .tick { animation: tick 1s 2.2s infinite; }
+</style>

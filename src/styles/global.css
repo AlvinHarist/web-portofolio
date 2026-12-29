@@ -1,0 +1,98 @@
+:root {
+  --charcoal: #14110f;
+  --brown: #211b17;
+  --walnut: #5c4a35;
+  --gold: #ddbb7e;
+  --ivory: #f1e8d6;
+  --paper: #e9dfcb;
+  --dust: #cbbda6;
+  --ink: #1a1411;
+  --red: #9c3a30;
+  --display: 'Newsreader Variable', Georgia, serif;
+  --body: Barlow, 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: dark;
+}
+:lang(zh) { --display: 'Newsreader Variable', 'Noto Serif SC', 'Songti SC', serif; --body: Barlow, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+:lang(ja) { --display: 'Newsreader Variable', 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif; --body: Barlow, 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--charcoal); }
+body { margin: 0; background: var(--charcoal); color: var(--ivory); font-family: var(--body); font-size: 18px; line-height: 1.6; overflow-x: clip; }
+img { max-width: 100%; }
+a { color: var(--ivory); }
+a:hover { color: var(--gold); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+::selection { background: var(--gold); color: var(--ink); }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 500; line-height: 1.2; text-wrap: balance; }
+h2 { font-size: clamp(42px, 5vw, 68px); line-height: 1.05; letter-spacing: -0.02em; }
+h3 { font-size: 26px; }
+p { margin: 0; text-wrap: pretty; }
+:lang(zh) p, :lang(ja) p { line-height: 1.75; }
+:lang(ja) :is(h1, h2, h3, p) { word-break: auto-phrase; }
+section { scroll-margin-top: 0; }
+
+.shell { position: relative; display: flex; }
+main { flex: 1; min-width: 0; position: relative; }
+.skip { position: fixed; left: 16px; top: -80px; z-index: 20; background: var(--gold); color: var(--ink); padding: 12px 20px; border-radius: 6px; font-weight: 600; }
+.skip:focus { top: 16px; }
+.muted { color: var(--dust); }
+.gold { color: var(--gold); font-weight: 600; line-height: 1.4; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border: 1px solid var(--gold); border-radius: 26px; background: var(--gold); color: var(--ink); font: inherit; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.button:hover { background: var(--ivory); color: var(--ink); }
+.button.quiet { background: rgb(20 17 15 / 0.55); color: var(--ivory); }
+.button.quiet:hover { background: var(--gold); color: var(--ink); }
+.buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+.section { position: relative; padding: 120px 72px 90px; display: flex; flex-direction: column; gap: 56px; }
+.polaroid { margin: 0; background: var(--paper); color: #2b211a; padding: 12px 12px 16px; box-shadow: 0 24px 30px -14px rgb(0 0 0 / 0.9); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.polaroid:hover { transform: rotate(0) scale(1.02); }
+.polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 40%; }
+.polaroid figcaption { padding-top: 12px; font-family: var(--display); font-size: 21px; line-height: 1.2; }
+
+@media (max-width: 900px) {
+  body { font-size: 17px; }
+  section { scroll-margin-top: 56px; }
+  .shell { flex-direction: column; }
+  .section { padding: 64px 20px 56px; gap: 36px; }
+}
+
+@keyframes zoom { to { transform: scale(2.33156) rotate(6.658deg); } }
+@keyframes second {
+  0% { transform: rotate(0); animation-timing-function: steps(18, end); }
+  90% { transform: rotate(108deg); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  100% { transform: rotate(-1080deg); }
+}
+@keyframes minute {
+  0%, 90% { transform: rotate(270deg); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  100% { transform: rotate(-450deg); }
+}
+@keyframes hour {
+  0%, 90% { transform: rotate(52.5deg); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  100% { transform: rotate(-307.5deg); }
+}
+@keyframes tick {
+  0% { transform: rotate(calc(var(--step) * -1)); }
+  9% { transform: rotate(calc(var(--step) * 0.22)); }
+  16%, 100% { transform: rotate(0); }
+}
+@keyframes turn { to { transform: rotate(var(--turn)); } }
+@keyframes unwind { to { transform: rotate(-360deg); } }
+@keyframes ripple { 0%, 89% { transform: scale(0.2); opacity: 0; } 91% { opacity: 0.75; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  45% { transform: translate(var(--x), var(--y)) rotate(var(--t)); }
+  90% { transform: translate(calc(var(--x) * 1.5), calc(var(--y) * 1.5)) rotate(calc(var(--t) * 1.6)); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+}
+@keyframes sway { 50% { transform: rotate(2.2deg); } }
+@keyframes drift { to { transform: translate(-4%, -9%); } }
+@keyframes warp { 0% { transform: scale(0.7) rotate(-60deg); } 65% { transform: scale(7) rotate(150deg); } 100% { transform: scale(15) rotate(230deg); } }
+@keyframes fade { 0%, 65% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes land { 0% { transform: scale(1.5) rotate(-7deg); filter: blur(10px) brightness(0.35); } 100% { transform: none; filter: none; } }
+@keyframes pan { from { transform: scale(1.14) translateY(-4%); } to { transform: scale(1.02) translateY(1%); } }
+
+/* Nothing off screen keeps running. */
+.asleep, .asleep * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

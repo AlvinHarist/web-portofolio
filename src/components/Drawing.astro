@@ -1,0 +1,19 @@
+---
+import type { Drawing } from '../data/profile';
+interface Props { name: Drawing; ratio?: string }
+const { name, ratio = '560 / 230' } = Astro.props;
+---
+
+<svg class="drawing" viewBox="0 -20 560 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style={`aspect-ratio: ${ratio}`}>
+  <g fill="none" stroke="#2B211A" stroke-width="2.4" stroke-linejoin="round">
+    {name === 'flow' && (<g><rect x="40" y="42" width="130" height="106" fill="#F1E8D6" /><path d="M58 68h94M58 86h70M58 104h84M58 122h52" /><circle cx="280" cy="95" r="38" fill="#5F6F4B" stroke="none" /><path d="M262 95a18 18 0 1 1 6 13" stroke="#F1E8D6" stroke-width="3" /><path d="M261 116l7-9 10 5" stroke="#F1E8D6" stroke-width="3" /><path d="M176 95h56M326 95h50M376 95V48h20M376 95h20M376 95v47h20" stroke="#9C3A30" /><rect x="398" y="30" width="122" height="34" fill="#F1E8D6" /><rect x="398" y="78" width="122" height="34" fill="#F1E8D6" /><rect x="398" y="126" width="122" height="34" fill="#F1E8D6" /><path d="M428 47h76M428 95h60M428 143h70M408 47l4 4 7-8M408 95l4 4 7-8M408 143l4 4 7-8" /></g>)}
+    {name === 'pillbox' && (<g><g transform="translate(80 -4)"><rect x="34" y="56" width="332" height="86" rx="10" fill="#F1E8D6" /><path d="M81 56v86M129 56v86M176 56v86M224 56v86M271 56v86M319 56v86" /><path d="M271 56l8-28h40l-8 28" fill="#A0A58A" /><g fill="#5F6F4B" stroke="none"><circle cx="57" cy="92" r="9" /><circle cx="57" cy="116" r="9" /><circle cx="105" cy="104" r="9" /><circle cx="152" cy="92" r="9" /><circle cx="152" cy="116" r="9" /><circle cx="200" cy="104" r="9" /><circle cx="247" cy="104" r="9" /><circle cx="343" cy="104" r="9" /></g><circle cx="295" cy="104" r="9" fill="#9C3A30" stroke="none" /></g></g>)}
+    {name === 'waves' && (<g><path d="M36 96l14-34 12 22 14-40 14 58 14-26 12 40 14-54 14 30 14-46 14 60 12-24 14 34 14-20" /><path d="M246 95h44M280 87l10 8-10 8" stroke="#9C3A30" /><path d="M322 46q50-34 100 0t102 0M322 96q25-30 50 0t50 0 50 0 52 0M322 146q12-24 25 0t25 0 25 0 25 0 25 0 25 0 25 0 27 0" stroke="#4F5E3D" /></g>)}
+    {name === 'website' && (<g><g transform="translate(0 -20)"><rect x="110" y="34" width="340" height="164" fill="#F1E8D6" /><path d="M110 62h340" /><circle cx="128" cy="48" r="4" /><circle cx="144" cy="48" r="4" /><path d="M112 170q60-60 110-18t100-26 126 30v40H112z" fill="#A0A58A" /><path d="M236 156v-34l30-24 30 24v34z" fill="#D8CDBA" /><path d="M226 128l40-34 40 34" stroke="#9C3A30" /><path d="M258 156v-20h16v20" /><circle cx="396" cy="96" r="14" fill="#B18C55" stroke="none" /></g></g>)}
+    {name === 'regions' && (<g><g transform="translate(0 -20)"><rect x="60" y="30" width="200" height="170" fill="#F1E8D6" /><rect x="300" y="30" width="200" height="170" fill="#F1E8D6" /><path d="M160 48c48 0 74 30 74 68s-30 68-74 68-74-30-74-68 26-68 74-68zM400 48c48 0 74 30 74 68s-30 68-74 68-74-30-74-68 26-68 74-68z" /><path d="M148 92c22-8 40 8 34 26s-30 22-42 10-10-30 8-36z" fill="#A0A58A" stroke="none" /><path d="M380 84c30-14 66 10 60 38s-38 40-64 24-28-50 4-62z" fill="#5F6F4B" stroke="none" /><circle cx="160" cy="110" r="5" fill="#9C3A30" stroke="none" /><circle cx="404" cy="112" r="5" fill="#9C3A30" stroke="none" /></g></g>)}
+  </g>
+</svg>
+
+<style>
+  .drawing { display: block; width: 100%; background: #cdbe9f; }
+</style>

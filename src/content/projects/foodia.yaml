@@ -1,0 +1,66 @@
+title: { en: "Foodia" }
+order: 3
+cover: ../../assets/photos/foodia.webp
+coverAlt:
+  en: "A hand holding a phone with the green Foodia logo"
+  id: "Tangan memegang ponsel dengan logo hijau Foodia"
+  zh: "手持显示绿色 Foodia 标志的手机"
+  ja: "緑色のFoodiaロゴを表示したスマートフォンを持つ手"
+summary:
+  en: "An app for managing food supplies and reducing waste. I led the data science team and its text recognition model."
+  id: "Aplikasi untuk mengelola persediaan makanan dan mengurangi limbah. Saya memimpin tim data science dan model pengenalan teksnya."
+  zh: "一款管理食物库存、减少浪费的应用。我带领数据科学团队并负责其文字识别模型。"
+  ja: "食品の在庫を管理し、食品ロスを減らすアプリ。データサイエンスチームと文字認識モデルの開発を率いました。"
+outcome: { en: "Best Performing Individual, Arkavidia 9.0" }
+role: { en: "Lead Data Scientist" }
+when:
+  en: "April to May 2025"
+  id: "April sampai Mei 2025"
+  zh: "2025 年 4 月至 5 月"
+  ja: "2025年4月〜5月"
+where: { en: "Academya, Arkavidia 9.0, Bandung" }
+team:
+  en: "Software engineer, project manager, data science team"
+  id: "Software engineer, manajer proyek, tim data science"
+  zh: "软件工程师、项目经理、数据科学团队"
+  ja: "ソフトウェアエンジニア、プロジェクトマネージャー、データサイエンスチーム"
+tools: ["PaddleOCR", "Scrum"]
+problem:
+  en: "Foodia set out to help people manage their food supplies, reduce food waste, and buy wisely."
+  id: "Foodia dibuat untuk membantu orang mengelola persediaan makanan, mengurangi limbah, dan berbelanja dengan bijak."
+  zh: "Foodia 旨在帮助人们管理食物库存、减少食物浪费并理性消费。"
+  ja: "Foodiaは、食品の在庫管理、食品ロスの削減、賢い買い物を助けるために生まれました。"
+part:
+  en: "I led the data science team in a group of students from different institutions, working with a software engineer and a project manager in Scrum."
+  id: "Saya memimpin tim data science dalam kelompok mahasiswa lintas kampus, bekerja dengan software engineer dan manajer proyek memakai Scrum."
+  zh: "我在跨校学生团队中带领数据科学组，与软件工程师和项目经理以 Scrum 方式协作。"
+  ja: "複数の大学の学生が集まるチームでデータサイエンスチームを率い、ソフトウェアエンジニアやプロジェクトマネージャーとスクラムで開発しました。"
+method:
+  en: "My team built the Optical Character Recognition model behind the app with PaddleOCR."
+  id: "Tim saya membangun model Optical Character Recognition di balik aplikasi ini dengan PaddleOCR."
+  zh: "我的团队使用 PaddleOCR 构建了应用背后的光学字符识别模型。"
+  ja: "PaddleOCRを使い、アプリを支える光学文字認識モデルをチームで構築しました。"
+result:
+  en: "I was named Best Performing Individual at the Data Science Academya of Arkavidia 9.0."
+  id: "Saya terpilih sebagai Best Performing Individual di Data Science Academya Arkavidia 9.0."
+  zh: "我在 Arkavidia 9.0 数据科学 Academya 中获评 Best Performing Individual。"
+  ja: "Arkavidia 9.0のデータサイエンスAcademyaでBest Performing Individualに選ばれました。"
+photos:
+  - src: ../../assets/photos/foodia-talk.webp
+    alt:
+      en: "A student with a microphone presents slides while his team stands behind him"
+      id: "Seorang mahasiswa memegang mikrofon saat presentasi, timnya berdiri di belakang"
+      zh: "一名学生手持麦克风演示幻灯片，团队站在身后"
+      ja: "マイクを持って発表する学生と、後ろに立つチーム"
+    caption:
+      en: "Presenting with the team"
+      id: "Presentasi bersama tim"
+      zh: "与团队一起展示"
+      ja: "チームでの発表"
+  - src: ../../assets/photos/arkavidia.webp
+    alt:
+      en: "Alvin and another man hold a board reading Best Performing Individual"
+      id: "Alvin dan seorang pria memegang papan bertuliskan Best Performing Individual"
+      zh: "Alvin 与另一位男士手持写有 Best Performing Individual 的牌子"
+      ja: "Best Performing Individualと書かれたボードを持つAlvinともう一人の男性"
+    caption: { en: "Best Performing Individual" }

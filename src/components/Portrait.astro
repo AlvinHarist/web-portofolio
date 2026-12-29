@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import Hands from './Hands.astro';
+import Gear from './Gear.astro';
+import alvin from '../assets/photos/alvin.webp';
+import ring from '../assets/scene/ring.webp';
+
+interface Props { alt: string }
+const { alt } = Astro.props;
+---
+
+<div class="portrait" data-live>
+  <img class="ring" src={ring.src} alt="" loading="lazy" />
+  <div class="face">
+    <div class="works" aria-hidden="true">
+      <Gear teeth={36} x={-14} y={-10} w={62} />
+      <Gear teeth={24} x={41.5} y={-16} w={42} reverse phase={7.5} />
+      <Gear teeth={30} x={64} y={22} w={52} phase={3} />
+      <Gear teeth={18} x={-6} y={44} w={32} reverse phase={4} />
+      <Gear teeth={24} x={58} y={66} w={42} reverse phase={2} />
+      <Gear teeth={30} x={-18} y={68} w={52} />
+    </div>
+    <div class="light"></div>
+    <div class="hands" aria-hidden="true"><Hands /></div>
+    <Image src={alvin} alt={alt} widths={[300, 420, 760]} sizes="(max-width: 900px) 270px, 350px" class="person" />
+    <div class="edge"></div>
+  </div>
+</div>
+
+<style>
+  .portrait { position: relative; flex: none; width: min(360px, 72vw); aspect-ratio: 1; margin: 24px auto; }
+  .ring { position: absolute; inset: -9%; width: 118%; max-width: none; animation: unwind 90s linear infinite; }
+  .face { position: absolute; inset: 2%; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 42%, #7a5527 0, #2a1d12 62%, #120c08 100%); }
+  .works { position: absolute; inset: 0; filter: brightness(0.82); }
+  .light { position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, rgb(255 205 130 / 0.42) 0, rgb(255 190 110 / 0.08) 45%, rgb(18 12 8 / 0.55) 100%); }
+  .hands { position: absolute; inset: 1%; }
+  .person { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.65)); }
+  .edge { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 34px rgb(12 8 5 / 0.8); }
+</style>

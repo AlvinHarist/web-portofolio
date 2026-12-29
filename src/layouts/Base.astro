@@ -1,0 +1,86 @@
+---
+import '@fontsource-variable/newsreader/wght.css';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/500.css';
+import '@fontsource/barlow/600.css';
+import '../styles/global.css';
+import scSans from '@fontsource/noto-sans-sc/400.css?url';
+import scSansBold from '@fontsource/noto-sans-sc/600.css?url';
+import scSerif from '@fontsource/noto-serif-sc/500.css?url';
+import jpSans from '@fontsource/noto-sans-jp/400.css?url';
+import jpSansBold from '@fontsource/noto-sans-jp/600.css?url';
+import jpSerif from '@fontsource/shippori-mincho-b1/500.css?url';
+import Sidebar from '../components/Sidebar.astro';
+import { locales, localeMeta, path, ui, type Locale } from '../i18n/ui';
+import { profile } from '../data/profile';
+
+interface Props { locale: Locale; title: string; description?: string; page?: string; current?: string; index?: boolean }
+const { locale, title, page = '', current, index = true } = Astro.props;
+const text = ui[locale];
+const description = Astro.props.description ?? text.description;
+const url = (l: Locale) => new URL(path(l, page), Astro.site).href;
+const fonts = locale === 'zh' ? [scSans, scSansBold, scSerif] : locale === 'ja' ? [jpSans, jpSansBold, jpSerif] : [];
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Alvin Haristianto',
+  url: Astro.site?.href,
+  email: `mailto:${profile.email}`,
+  description: 'AI enthusiast and Computer Science student',
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Diponegoro University' },
+  sameAs: [profile.linkedin, profile.github],
+};
+---
+
+<!doctype html>
+<html lang={localeMeta[locale].html}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#14110F" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {index ? (
+      <Fragment>
+        <link rel="canonical" href={url(locale)} />
+        {locales.map((l) => <link rel="alternate" hreflang={localeMeta[l].html} href={url(l)} />)}
+        <link rel="alternate" hreflang="x-default" href={url('en')} />
+      </Fragment>
+    ) : <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alvin Haristianto" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(locale)} />
+    <meta property="og:locale" content={localeMeta[locale].og} />
+    <meta property="og:image" content={new URL('/og.jpg', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={text.sceneAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {fonts.map((href) => <link rel="stylesheet" href={href} />)}
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+    <script is:inline>
+      // Play the way in once per visit, and not for people who prefer less motion.
+      try {
+        if (!sessionStorage.getItem('entered') && !matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) {
+          document.documentElement.classList.add('enter');
+          sessionStorage.setItem('entered', '1');
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">{text.skip}</a>
+    <slot name="stage" />
+    <div class="shell">
+      <Sidebar locale={locale} page={page} current={current} />
+      <main id="content" tabindex="-1"><slot /></main>
+    </div>
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

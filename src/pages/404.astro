@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../i18n/ui';
+import spiral from '../assets/scene/spiral.webp';
+const text = ui.en;
+---
+
+<Base locale="en" title={`${text.notFoundTitle}, Alvin Haristianto`} page="404/" current="" index={false}>
+  <div class="lost" data-live>
+    <img src={spiral.src} alt="" />
+    <div>
+      <h1>{text.notFoundTitle}</h1>
+      <p>{text.notFoundText}</p>
+      <a class="button" href="/">{text.notFoundLink}</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .lost { position: relative; min-height: 100svh; overflow: hidden; display: flex; align-items: center; padding: 40px clamp(20px, 6vw, 72px); }
+  img { position: absolute; left: 20%; top: calc(50% - 600px); width: 1200px; max-width: none; opacity: 0.45; animation: zoom 9s linear infinite; }
+  .lost > div { position: relative; max-width: 560px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+  h1 { font-size: clamp(44px, 6vw, 80px); line-height: 1.02; letter-spacing: -0.02em; text-shadow: 0 2px 24px var(--charcoal); }
+  p { font-size: 20px; text-shadow: 0 1px 12px var(--charcoal); }
+</style>

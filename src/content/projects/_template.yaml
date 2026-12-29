@@ -1,0 +1,30 @@
+# Copy this file, rename it (for example my-project.yaml) and fill it in.
+# The file name becomes the address: /projects/my-project
+# Only title.en, order and summary.en are required. Delete any line you do not
+# need: empty parts are hidden on the website.
+title: { en: "Project name" }
+order: 7
+summary:
+  en: "One or two sentences about what it does."
+  id: "Satu atau dua kalimat tentang fungsinya."
+# Pick one picture for the card:
+# cover: ../../assets/photos/my-photo.webp
+# coverAlt: { en: "What the photo shows" }
+drawing: flow # flow, pillbox, waves, website, regions
+outcome: { en: "Award or result" }
+role: { en: "Your role" }
+when: { en: "2027" }
+where: { en: "City or event" }
+team: { en: "Who you worked with" }
+tools: ["Python", "PyTorch"]
+problem: { en: "What was wrong, and for whom." }
+part: { en: "What you did yourself." }
+method: { en: "How it works." }
+result: { en: "What came out of it, with a number if you have one." }
+links:
+  - label: { en: "Source code" }
+    url: "https://github.com/AlvinHarist/example"
+# photos:
+#   - src: ../../assets/photos/my-photo.webp
+#     alt: { en: "What the photo shows" }
+#     caption: { en: "Short caption" }
